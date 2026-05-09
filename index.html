@@ -20,6 +20,10 @@
     box-sizing:border-box;
 }
 
+html{
+    scroll-behavior:smooth;
+}
+
 body{
     font-family:'Poppins',sans-serif;
     background:#0b1120;
@@ -96,11 +100,11 @@ nav a:hover{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:50px;
-    align-items:center;
+    align-items:start;
 }
 
 .texto h1{
-    font-size:65px;
+    font-size:55px;
     line-height:1.1;
     margin-bottom:20px;
 }
@@ -148,6 +152,16 @@ button{
     color:black;
 }
 
+.btn3{
+    background:#7c3aed;
+    color:white;
+}
+
+.btn4{
+    background:#10b981;
+    color:white;
+}
+
 button:hover{
     transform:translateY(-5px);
     box-shadow:0 10px 25px rgba(0,0,0,0.4);
@@ -158,7 +172,7 @@ button:hover{
 .card{
     background:rgba(255,255,255,0.08);
     border:1px solid rgba(255,255,255,0.1);
-    padding:35px;
+    padding:30px;
     border-radius:28px;
     backdrop-filter:blur(20px);
     box-shadow:0 0 30px rgba(0,0,0,0.3);
@@ -167,57 +181,141 @@ button:hover{
 /* Contador */
 
 .contador{
-    margin-bottom:25px;
-    font-size:20px;
-    color:#93c5fd;
-}
-
-/* Mensaje */
-
-.mensaje{
-    margin-top:25px;
-    display:none;
-    animation:aparecer 0.8s ease;
-    text-align:center;
-    padding:20px;
-    background:rgba(96,165,250,0.15);
-    border-radius:16px;
-    color:#93c5fd;
+    margin-bottom:20px;
     font-size:18px;
+    color:#93c5fd;
+    text-align:center;
 }
 
-/* Aviso de tocar pantalla */
+/* Título */
+
+.card h2{
+    text-align:center;
+    color:#10b981;
+    margin-bottom:5px;
+}
+
+.card .subtitulo{
+    text-align:center;
+    color:#94a3b8;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+/* Resumen */
+
+.resumen{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+}
+
+.resumen-caja{
+    flex:1;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    min-width:60px;
+    font-weight:700;
+    font-size:14px;
+}
+
+/* Tabla */
+
+.tabla-container{
+    max-height:500px;
+    overflow-y:auto;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12px;
+}
+
+thead tr{
+    background:rgba(16,185,129,0.3);
+    position:sticky;
+    top:0;
+}
+
+th{
+    padding:10px;
+    text-align:left;
+    color:#10b981;
+    font-weight:600;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    color:#cbd5e1;
+}
+
+/* Música */
+
+.musica-indicador{
+    position:fixed;
+    bottom:100px;
+    right:25px;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(10px);
+    padding:10px 18px;
+    border-radius:30px;
+    font-size:14px;
+    color:#60a5fa;
+    display:none;
+    align-items:center;
+    gap:8px;
+    z-index:20;
+}
+
+.onda{
+    display:flex;
+    align-items:flex-end;
+    gap:2px;
+    height:16px;
+}
+
+.onda span{
+    width:3px;
+    background:#60a5fa;
+    border-radius:3px;
+    animation:onda 1s infinite;
+}
+
+.onda span:nth-child(1){height:10px;}
+.onda span:nth-child(2){height:16px;}
+.onda span:nth-child(3){height:8px;}
+.onda span:nth-child(4){height:14px;}
+
+@keyframes onda{
+    0%,100%{transform:scaleY(1);}
+    50%{transform:scaleY(0.4);}
+}
+
+/* Aviso */
+
 .aviso-tocar{
-    margin-top:20px;
-    padding:15px;
+    margin-top:15px;
+    padding:12px;
     background:rgba(37,99,235,0.2);
     border:2px dashed rgba(96,165,250,0.5);
-    border-radius:16px;
+    border-radius:12px;
     text-align:center;
     color:#60a5fa;
-    font-size:16px;
+    font-size:14px;
     display:none;
     animation:latido-aviso 2s infinite;
     cursor:pointer;
 }
 
 @keyframes latido-aviso{
-    0%,100%{ opacity:1; }
-    50%{ opacity:0.5; }
-}
-
-@keyframes aparecer{
-
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-
+    0%,100%{opacity:1;}
+    50%{opacity:0.5;}
 }
 
 /* Caja flotante */
@@ -236,66 +334,12 @@ button:hover{
     font-size:28px;
     box-shadow:0 0 25px rgba(37,99,235,0.8);
     animation:latido 2s infinite;
-    z-index:20;
 }
 
 @keyframes latido{
-
-    0%{
-        transform:scale(1);
-    }
-
-    50%{
-        transform:scale(1.1);
-    }
-
-    100%{
-        transform:scale(1);
-    }
-
-}
-
-/* Indicador de música sonando */
-
-.musica-indicador{
-    position:fixed;
-    bottom:100px;
-    right:25px;
-    background:rgba(0,0,0,0.7);
-    backdrop-filter:blur(10px);
-    padding:10px 18px;
-    border-radius:30px;
-    font-size:14px;
-    color:#60a5fa;
-    display:none;
-    align-items:center;
-    gap:8px;
-    z-index:20;
-    border:1px solid rgba(96,165,250,0.3);
-}
-
-.onda{
-    display:flex;
-    align-items:flex-end;
-    gap:2px;
-    height:16px;
-}
-
-.onda span{
-    width:3px;
-    background:#60a5fa;
-    border-radius:3px;
-    animation:onda 1s infinite;
-}
-
-.onda span:nth-child(1){ height:10px; animation-delay:0s; }
-.onda span:nth-child(2){ height:16px; animation-delay:0.2s; }
-.onda span:nth-child(3){ height:8px; animation-delay:0.4s; }
-.onda span:nth-child(4){ height:14px; animation-delay:0.6s; }
-
-@keyframes onda{
-    0%,100%{ transform:scaleY(1); }
-    50%{ transform:scaleY(0.4); }
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
 }
 
 /* Responsive */
@@ -311,7 +355,7 @@ button:hover{
     }
 
     .texto h1{
-        font-size:45px;
+        font-size:40px;
     }
 
     .botones{
@@ -328,178 +372,459 @@ button:hover{
 
 <div class="fondo"></div>
 
-<!-- Indicador de música sonando -->
+<!-- Indicador -->
+
 <div class="musica-indicador" id="musica-indicador">
+
     <div class="onda">
-        <span></span><span></span><span></span><span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
     </div>
-    Música sonando
+
+    Música sonando 🎵
+
 </div>
 
 <header>
 
-    <div class="logo">
-        Cristian
-    </div>
+<div class="logo">
+    Cristian
+</div>
 
-    <nav>
-        <a href="#">Inicio</a>
-        <a href="#">Programación</a>
-        <a href="#">Videos</a>
-        <a href="#">Contacto</a>
-    </nav>
+<nav>
+    <a href="#">Inicio</a>
+    <a href="#">Caja</a>
+    <a href="#">Semanas</a>
+    <a href="#">Contacto</a>
+</nav>
 
 </header>
+
+<!-- HERO -->
 
 <section class="hero">
 
 <div class="contenedor">
 
-    <div class="texto">
+<div class="texto">
 
-        <h1>
-            Si lo puedes imaginar
-            <span>lo puedes programar</span>
-        </h1>
+<h1>
+    Si lo puedes imaginar
+    <span>lo puedes programar</span>
+</h1>
 
-        <p>
-            Esta es mi pagina web de mi proyecto,
-            espero sacar un 10 ya que es mi primera
-            vez programando en HTML.
-        </p>
+<p>
+    Sistema de control para caja de ahorro,
+    semanas y turnos de cobro, esta es mi primera vez programando en HTML y espero sacar aunque sea un 8 jajaja.
+</p>
 
-        <div class="botones">
+<div class="botones">
 
-            <a href="https://developer.mozilla.org/es/" target="_blank">
-                <button class="btn1">
-                    MDN Web Docs
-                </button>
-            </a>
+    <a href="https://www.mercadolibre.com.mx/" target="_blank">
+        <button class="btn1">
+            Mercado Libre
+        </button>
+    </a>
 
-            <a href="https://www.w3schools.com/" target="_blank">
-                <button class="btn2">
-                    W3Schools
-                </button>
-            </a>
+    <a href="https://www.nike.com/mx/" target="_blank">
+        <button class="btn2">
+            Nike
+        </button>
+    </a>
 
-            <a href="https://github.com/" target="_blank">
-                <button class="btn1">
-                    GitHub
-                </button>
-            </a>
+    <a href="https://www.adidas.mx/" target="_blank">
+        <button class="btn1">
+            Adidas
+        </button>
+    </a>
 
-        </div>
+    <button class="btn3" onclick="irTabla()">
+        💰 Caja de Ahorro
+    </button>
 
-    </div>
+</div>
 
-    <!-- CARD -->
+</div>
 
-    <div class="card">
+<!-- CARD -->
 
-        <div class="contador">
-            👁️ Visitas:
-            <span id="visitas">0</span>
-        </div>
+<div class="card">
 
-        <h2>
-            Bienvenido a mi proyecto
-        </h2>
+<div class="contador">
+    👁️ Visitas:
+    <span id="visitas">0</span>
+</div>
 
-        <p style="margin-top:10px;color:#cbd5e1;">
-            La música se reproduce automáticamente.
-            ¡Disfruta tu visita!
-        </p>
+<h2>
+    💰 Caja de Ahorro
+</h2>
 
-        <!-- Aviso de tocar pantalla -->
-        <div class="aviso-tocar" id="aviso-tocar">
-            👆 Toca en cualquier lugar para escuchar la música
-        </div>
+<p class="subtitulo">
+    Sistema de control semanal
+</p>
 
-        <!-- Mensaje de música activada -->
-        <div class="mensaje" id="mensaje">
-            🎵 ¡Música activada! Disfruta tu visita.
-        </div>
+<div class="resumen">
 
-    </div>
+<div class="resumen-caja"
+style="background:rgba(16,185,129,0.15); color:#10b981;">
+
+👥 Personas
+<br>
+<span id="total-personas">10</span>
+
+</div>
+
+<div class="resumen-caja"
+style="background:rgba(59,130,246,0.15); color:#60a5fa;">
+
+📅 Semanas
+<br>
+40
+
+</div>
+
+<div class="resumen-caja"
+style="background:rgba(124,58,237,0.15); color:#a78bfa;">
+
+💵 Cobros
+<br>
+<span id="total-cobros">10</span>
+
+</div>
+
+</div>
+
+<!-- AVISO -->
+
+<div class="aviso-tocar" id="aviso-tocar">
+
+👆 Presiona cualquier parte de la pantalla para reproducir la música
+
+</div>
+
+</div>
 
 </div>
 
 </section>
 
-<!-- Icono flotante -->
-<div class="flotante">
-    💻
+<!-- TABLA -->
+
+<section id="tabla-ahorro" style="padding:20px 8% 100px;">
+
+<div class="card">
+
+<h2>
+📋 Tabla Caja de Ahorro
+</h2>
+
+<p class="subtitulo">
+Control semanal de pagos
+</p>
+
+<div class="tabla-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Persona</th>
+<th>Alcancía</th>
+<th>Semana</th>
+<th>Turno</th>
+<th>Pago</th>
+</tr>
+
+</thead>
+
+<tbody id="tabla-body">
+
+</tbody>
+
+</table>
+
 </div>
 
-<!-- Reproductor de audio oculto -->
+<button
+class="btn4"
+style="width:100%;"
+onclick="cargarDatos()">
+
+🔄 Actualizar Datos
+
+</button>
+
+</div>
+
+</section>
+
+<!-- Icono -->
+
+<div class="flotante">
+💻
+</div>
+
+<!-- AUDIO -->
+
 <audio id="musica" loop>
-    <source src="Galerias.mp3" type="audio/mpeg">
-    Tu navegador no soporta audio HTML5.
+
+<source src="galerias.mp3" type="audio/mpeg">
+
 </audio>
 
 <script>
 
-/* ========================
-   CONTADOR DE VISITAS
-   ======================== */
+/* VISITAS */
 
 let visitas = localStorage.getItem("visitas");
 
 if(visitas == null){
+
     visitas = 1;
+
 }else{
+
     visitas++;
+
 }
 
-localStorage.setItem("visitas",visitas);
+localStorage.setItem("visitas", visitas);
+
 document.getElementById("visitas").innerHTML = visitas;
 
 
-/* ========================
-   MÚSICA AUTOMÁTICA
-   ======================== */
+/* IR TABLA */
+
+function irTabla(){
+
+    document.getElementById("tabla-ahorro")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* MUSICA */
 
 let musica = document.getElementById("musica");
-let indicador = document.getElementById("musica-indicador");
-let mensaje = document.getElementById("mensaje");
-let avisoTocar = document.getElementById("aviso-tocar");
 
-musica.volume = 0.3; // Volumen al 30%
+let indicador =
+document.getElementById("musica-indicador");
 
-/* Intentar reproducir al cargar */
+let avisoTocar =
+document.getElementById("aviso-tocar");
+
+musica.volume = 0.3;
+
 window.addEventListener("load", function(){
+
     let promesa = musica.play();
 
     if(promesa !== undefined){
+
         promesa.then(function(){
-            /* ✅ Reproducción exitosa */
+
             indicador.style.display = "flex";
-            mensaje.style.display = "block";
+
             avisoTocar.style.display = "none";
-        }).catch(function(error){
-            /* ❌ Bloqueado por el navegador */
-            console.log("Autoplay bloqueado. Esperando interacción del usuario...");
+
+        }).catch(function(){
+
             avisoTocar.style.display = "block";
 
-            /* Activar con un solo toque en cualquier lugar */
-            document.body.addEventListener("click", activarMusica, { once: true });
-            document.body.addEventListener("touchstart", activarMusica, { once: true });
+            document.body.addEventListener(
+                "click",
+                activarMusica,
+                { once:true }
+            );
+
+            document.body.addEventListener(
+                "touchstart",
+                activarMusica,
+                { once:true }
+            );
+
         });
+
     }
+
 });
 
-/* Función para activar música */
 function activarMusica(){
+
     musica.play().then(function(){
+
         indicador.style.display = "flex";
-        mensaje.style.display = "block";
+
         avisoTocar.style.display = "none";
-    }).catch(function(error){
-        console.log("Error:", error);
-    });
+
+    }).catch(function(){});
+
 }
+
+
+/* DATOS */
+
+const datosCaja = [
+
+{
+nombre:"Juan Pérez",
+alcancia:"Rosa",
+semana:1,
+turno:"Lunes",
+pago:"Personalmente"
+},
+
+{
+nombre:"María López",
+alcancia:"Azul",
+semana:2,
+turno:"Martes",
+pago:"Transferencia"
+},
+
+{
+nombre:"Carlos Ruiz",
+alcancia:"Verde",
+semana:3,
+turno:"Miércoles",
+pago:"Personalmente"
+},
+
+{
+nombre:"Fernanda Cruz",
+alcancia:"Roja",
+semana:4,
+turno:"Jueves",
+pago:"Transferencia"
+},
+
+{
+nombre:"Luis Mendoza",
+alcancia:"Dorada",
+semana:5,
+turno:"Viernes",
+pago:"Personalmente"
+},
+
+{
+nombre:"Sofía Torres",
+alcancia:"Plateada",
+semana:6,
+turno:"Sábado",
+pago:"Transferencia"
+},
+
+{
+nombre:"Miguel Ángel",
+alcancia:"Negra",
+semana:7,
+turno:"Lunes",
+pago:"Personalmente"
+},
+
+{
+nombre:"Daniela Flores",
+alcancia:"Morada",
+semana:8,
+turno:"Martes",
+pago:"Transferencia"
+},
+
+{
+nombre:"Jorge Castillo",
+alcancia:"Blanca",
+semana:9,
+turno:"Miércoles",
+pago:"Personalmente"
+},
+
+{
+nombre:"Andrea Silva",
+alcancia:"Naranja",
+semana:10,
+turno:"Jueves",
+pago:"Transferencia"
+}
+
+];
+
+
+/* TABLA */
+
+function cargarDatos(){
+
+let html = "";
+
+datosCaja.forEach(function(d,i){
+
+let colorFila =
+i % 2 === 0
+? "rgba(255,255,255,0.02)"
+: "rgba(255,255,255,0.05)";
+
+let colorPago =
+d.pago === "Transferencia"
+? "#60a5fa"
+: "#10b981";
+
+html += `
+
+<tr style="background:${colorFila};">
+
+<td>
+<strong style="color:white;">
+${d.nombre}
+</strong>
+</td>
+
+<td>
+🏺 ${d.alcancia}
+</td>
+
+<td>
+📅 Semana ${d.semana} / 40
+</td>
+
+<td style="color:#a78bfa;">
+${d.turno}
+</td>
+
+<td style="color:${colorPago}; font-weight:700;">
+${d.pago}
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("tabla-body").innerHTML = html;
+
+document.getElementById("total-personas").textContent =
+datosCaja.length;
+
+document.getElementById("total-cobros").textContent =
+datosCaja.length;
+
+}
+
+
+/* INICIAR */
+
+window.addEventListener("load", function(){
+
+cargarDatos();
+
+});
 
 </script>
 
 </body>
+
 </html>
